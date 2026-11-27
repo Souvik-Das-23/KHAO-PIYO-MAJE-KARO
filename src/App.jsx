@@ -31,6 +31,8 @@ import { AdminSuppliersPage } from './pages/admin/AdminSuppliersPage';
 import { AdminPurchasesPage } from './pages/admin/AdminPurchasesPage';
 import { AdminExpensesPage } from './pages/admin/AdminExpensesPage';
 import { CustomerReservationPage } from './pages/CustomerReservationPage';
+import { AboutPage } from './pages/AboutPage';
+import { ContactPage } from './pages/ContactPage';
 import { 
   AdminCategoriesView, 
   AdminSettingsView 
@@ -311,22 +313,12 @@ export const App = () => {
           {/* General Customer Information Pages */}
           <Route 
             path="/about" 
-            element={
-              <PhasePlaceholder 
-                title="Our Lineage & Philosophy" 
-                description="The journey of Nawabi khansamas, 200-year-old brass vessels, and Vedic Bilona ghee." 
-              />
-            } 
+            element={<AboutPage />} 
           />
 
           <Route 
             path="/contact" 
-            element={
-              <PhasePlaceholder 
-                title="Concierge & Catering" 
-                description="Connect with our banquet planners for private events, royal weddings, and corporate gatherings." 
-              />
-            } 
+            element={<ContactPage />} 
           />
 
           <Route 
