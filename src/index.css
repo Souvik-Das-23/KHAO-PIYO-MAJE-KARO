@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-ivory-100 text-charcoal-900 font-sans selection:bg-terracotta-500 selection:text-ivory-50;
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Custom scrollbar matching luxury warm theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF7F2;
+}
+::-webkit-scrollbar-thumb {
+  background: #DE9C87;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C85A32;
+}
+
+/* Glassmorphism restrained: subtle matte blur */
+.matte-card {
+  background: rgba(253, 252, 247, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(222, 156, 135, 0.2);
+}
+
+.charcoal-card {
+  background: #1F1C1A;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
