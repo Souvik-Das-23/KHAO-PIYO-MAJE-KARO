@@ -5,9 +5,11 @@ import { useMenu } from '../../context/MenuContext';
 import { useCart } from '../../context/CartContext';
 import { useToast } from '../../context/ToastContext';
 import { Link } from 'react-router-dom';
+import { CATEGORIES as FALLBACK_CATEGORIES } from '../../data/mockData';
 
 export const SignatureDishes = () => {
   const { menuItems, categories } = useMenu();
+  const displayCategories = (categories && categories.length > 0) ? categories : FALLBACK_CATEGORIES;
   const [selectedCategory, setSelectedCategory] = useState('all');
   const { addToCart } = useCart();
   const { showToast } = useToast();
@@ -48,7 +50,7 @@ export const SignatureDishes = () => {
 
           {/* Category Filter Tabs */}
           <div className="flex flex-wrap justify-center gap-2 pt-4">
-            {CATEGORIES.slice(0, 5).map(cat => (
+            {displayCategories.slice(0, 5).map(cat => (
               <button
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}

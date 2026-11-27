@@ -110,12 +110,13 @@ export const FoodDetailPage = () => {
 
   // Related dishes in same category
   const relatedDishes = useMemo(() => {
-    return menuItems
+    if (!dish) return [];
+    return (menuItems || [])
       .filter(item => item.category === dish.category && item.id !== dish.id)
       .slice(0, 3);
   }, [dish, menuItems]);
 
-  const categoryName = categories.find(c => c.id === dish.category)?.name || "Menu";
+  const categoryName = categories?.find(c => c.id === dish?.category)?.name || "Menu";
 
   return (
     <main className="bg-ivory-100 min-h-screen py-8">

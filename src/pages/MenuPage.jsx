@@ -78,7 +78,7 @@ export const MenuPage = () => {
       if (!a.isChefSpecial && b.isChefSpecial) return 1;
       return b.rating - a.rating;
     });
-  }, [selectedCategory, dietFilter, onlyBestsellers, searchTerm, sortBy]);
+  }, [menuItems, selectedCategory, dietFilter, onlyBestsellers, searchTerm, sortBy]);
 
   const hasActiveFilters = selectedCategory !== 'all' || dietFilter !== 'all' || onlyBestsellers || searchTerm.trim().length > 0;
 

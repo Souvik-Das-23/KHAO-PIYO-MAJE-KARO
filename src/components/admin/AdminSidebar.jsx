@@ -18,6 +18,7 @@ import {
   LogOut, 
   ExternalLink,
   ShieldCheck,
+  Sparkles,
   X
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
