@@ -25,7 +25,7 @@ import { FoodCard } from '../components/menu/FoodCard';
 export const FoodDetailPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { menuItems } = useMenu();
+  const { menuItems, categories } = useMenu();
   const { addToCart } = useCart();
   const { showToast } = useToast();
 
@@ -110,12 +110,12 @@ export const FoodDetailPage = () => {
 
   // Related dishes in same category
   const relatedDishes = useMemo(() => {
-    return MENU_ITEMS
+    return menuItems
       .filter(item => item.category === dish.category && item.id !== dish.id)
       .slice(0, 3);
-  }, [dish]);
+  }, [dish, menuItems]);
 
-  const categoryName = CATEGORIES.find(c => c.id === dish.category)?.name || "Menu";
+  const categoryName = categories.find(c => c.id === dish.category)?.name || "Menu";
 
   return (
     <main className="bg-ivory-100 min-h-screen py-8">
